@@ -26,18 +26,18 @@ public class TinhThueThuNhap {
             return Math.round(ti * 0.05);
         }
         if (ti <= 10_000_000) {
-            return Math.round(ti * 0.10 - 250_000);
+            return Math.round(250_000 + (ti - 5_000_000) * 0.10);
         }
         if (ti <= 20_000_000) {
-            return Math.round(ti * 0.15 - 750_000);
+            return Math.round(750_000 + (ti - 10_000_000) * 0.15);
         }
         if (ti <= 40_000_000) {
-            return Math.round(ti * 0.20 - 2_250_000);
+            return Math.round(2_250_000 + (ti - 20_000_000) * 0.20);
         }
         if (ti <= 80_000_000) {
-            return Math.round(ti * 0.25 - 6_250_000);
+            return Math.round(6_250_000 + (ti - 40_000_000) * 0.25);
         }
-        return Math.round(ti * 0.30 - 16_250_000);
+        return Math.round(16_250_000 + (ti - 80_000_000) * 0.30);
     }
 
     public static void main(String[] args) {

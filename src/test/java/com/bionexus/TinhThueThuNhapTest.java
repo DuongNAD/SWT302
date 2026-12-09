@@ -113,14 +113,14 @@ public class TinhThueThuNhapTest {
     }
 
     /**
-     * UTC06: 5,000,000 < ti <= 10,000,000 -> 10% * ti - 250,000
+     * UTC06: 5,000,000 < ti <= 10,000,000 -> 250,000 + 10% * (ti - 5,000,000)
      * sal = 16,000,000; te = 0; nod = 0
      * ti  = 16,000,000 - 0 - 9,000,000 - 0 = 7,000,000
-     * tax = 10% * 7,000,000 - 250,000 = 450,000
+     * tax = 250,000 + 10% * (7,000,000 - 5,000,000) = 250,000 + 200,000 = 450,000
      * Phủ nhánh: ti > 5,000,000 = Yes, ti > 10,000,000 = No
      */
     @Test
-    @DisplayName("UTC06 - ti trên 5 đến 10 triệu: 10% * ti - 250,000")
+    @DisplayName("UTC06 - ti trên 5 đến 10 triệu: 250,000 + 10% * (ti - 5tr)")
     void testTiDen10Trieu() {
         long sal = 16_000_000L;
         long te = 0L;
@@ -133,14 +133,14 @@ public class TinhThueThuNhapTest {
     }
 
     /**
-     * UTC07: 10,000,000 < ti <= 20,000,000 -> 15% * ti - 750,000
+     * UTC07: 10,000,000 < ti <= 20,000,000 -> 750,000 + 15% * (ti - 10,000,000)
      * sal = 20,000,000; te = 0; nod = 0
      * ti  = 20,000,000 - 0 - 9,000,000 - 0 = 11,000,000
-     * tax = 15% * 11,000,000 - 750,000 = 1,650,000 - 750,000 = 900,000
+     * tax = 750,000 + 15% * (11,000,000 - 10,000,000) = 750,000 + 150,000 = 900,000
      * Phủ nhánh: ti > 10,000,000 = Yes, ti > 20,000,000 = No
      */
     @Test
-    @DisplayName("UTC07 - ti trên 10 đến 20 triệu: 15% * ti - 750,000")
+    @DisplayName("UTC07 - ti trên 10 đến 20 triệu: 750,000 + 15% * (ti - 10tr)")
     void testTiDen20Trieu() {
         long sal = 20_000_000L;
         long te = 0L;
@@ -153,60 +153,60 @@ public class TinhThueThuNhapTest {
     }
 
     /**
-     * UTC08: 20,000,000 < ti <= 40,000,000 -> 20% * ti - 2,250,000
+     * UTC08: 20,000,000 < ti <= 40,000,000 -> 2,250,000 + 20% * (ti - 20,000,000)
      * sal = 30,000,000; te = 0; nod = 0
      * ti  = 30,000,000 - 0 - 9,000,000 - 0 = 21,000,000
-     * tax = 20% * 21,000,000 - 2,250,000 = 4,200,000 - 2,250,000 = 1,950,000
+     * tax = 2,250,000 + 20% * (21,000,000 - 20,000,000) = 2,250,000 + 200,000 = 2,450,000
      * Phủ nhánh: ti > 20,000,000 = Yes, ti > 40,000,000 = No
      */
     @Test
-    @DisplayName("UTC08 - ti trên 20 đến 40 triệu: 20% * ti - 2,250,000")
+    @DisplayName("UTC08 - ti trên 20 đến 40 triệu: 2,250,000 + 20% * (ti - 20tr)")
     void testTiDen40Trieu() {
         long sal = 30_000_000L;
         long te = 0L;
         int nod = 0;
 
-        long expected = 1_950_000L;
+        long expected = 2_450_000L;
         long actual = TinhThueThuNhap.fncPersonalIncomeTax(sal, te, nod);
 
         assertEquals(expected, actual);
     }
 
     /**
-     * UTC09: 40,000,000 < ti <= 80,000,000 -> 25% * ti - 6,250,000
+     * UTC09: 40,000,000 < ti <= 80,000,000 -> 6,250,000 + 25% * (ti - 40,000,000)
      * sal = 74,000,000; te = 5,000,000; nod = 0
      * ti  = 74,000,000 - 5,000,000 - 9,000,000 - 0 = 60,000,000
-     * tax = 25% * 60,000,000 - 6,250,000 = 15,000,000 - 6,250,000 = 8,750,000
+     * tax = 6,250,000 + 25% * (60,000,000 - 40,000,000) = 6,250,000 + 5,000,000 = 11,250,000
      * Phủ nhánh: ti > 40,000,000 = Yes, ti > 80,000,000 = No
      */
     @Test
-    @DisplayName("UTC09 - ti trên 40 đến 80 triệu: 25% * ti - 6,250,000")
+    @DisplayName("UTC09 - ti trên 40 đến 80 triệu: 6,250,000 + 25% * (ti - 40tr)")
     void testTiDen80Trieu() {
         long sal = 74_000_000L;
         long te = 5_000_000L;
         int nod = 0;
 
-        long expected = 8_750_000L;
+        long expected = 11_250_000L;
         long actual = TinhThueThuNhap.fncPersonalIncomeTax(sal, te, nod);
 
         assertEquals(expected, actual);
     }
 
     /**
-     * UTC10: ti > 80,000,000 -> 30% * ti - 16,250,000
+     * UTC10: ti > 80,000,000 -> 16,250,000 + 30% * (ti - 80,000,000)
      * sal = 117,000,000; te = 0; nod = 2
      * ti  = 117,000,000 - 0 - 9,000,000 - 2 * 4,000,000 = 100,000,000
-     * tax = 30% * 100,000,000 - 16,250,000 = 30,000,000 - 16,250,000 = 13,750,000
+     * tax = 16,250,000 + 30% * (100,000,000 - 80,000,000) = 16,250,000 + 6,000,000 = 22,250,000
      * Phủ nhánh: ti > 80,000,000 = Yes
      */
     @Test
-    @DisplayName("UTC10 - ti trên 80 triệu: 30% * ti - 16,250,000")
+    @DisplayName("UTC10 - ti trên 80 triệu: 16,250,000 + 30% * (ti - 80tr)")
     void testTiTren80Trieu() {
         long sal = 117_000_000L;
         long te = 0L;
         int nod = 2;
 
-        long expected = 13_750_000L;
+        long expected = 22_250_000L;
         long actual = TinhThueThuNhap.fncPersonalIncomeTax(sal, te, nod);
 
         assertEquals(expected, actual);
